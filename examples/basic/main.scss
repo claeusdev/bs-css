@@ -1,0 +1,35 @@
+// Main entry point for the example project
+@import 'variables';
+@import 'mixins';
+@import 'components/button';
+@import 'components/card';
+@import 'components/navbar';
+
+// Global styles
+body {
+    font-family: $font-family;
+    color: $text-color;
+    background-color: $bg-color;
+    line-height: $line-height;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: $spacing;
+}
+
+// Utility classes
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mt-1 { margin-top: $spacing; }
+.mt-2 { margin-top: $spacing * 2; }
+.mb-1 { margin-bottom: $spacing; }
+.mb-2 { margin-bottom: $spacing * 2; }
+
+.p-1 { padding: $spacing; }
+.p-2 { padding: $spacing * 2; }

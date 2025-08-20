@@ -1,0 +1,254 @@
+// Card component
+.card {
+    @include card-base;
+    margin-bottom: $spacing;
+    
+    // Card header
+    .card-header {
+        padding: $spacing;
+        margin-bottom: 0;
+        background-color: rgba(0, 0, 0, 0.03);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+        border-top-left-radius: calc($border-radius - 1px);
+        border-top-right-radius: calc($border-radius - 1px);
+        
+        &:first-child {
+            border-radius: calc($border-radius - 1px) calc($border-radius - 1px) 0 0;
+        }
+    }
+    
+    // Card body
+    .card-body {
+        flex: 1 1 auto;
+        padding: $spacing;
+    }
+    
+    // Card footer
+    .card-footer {
+        padding: $spacing;
+        background-color: rgba(0, 0, 0, 0.03);
+        border-top: 1px solid rgba(0, 0, 0, 0.125);
+        border-bottom-left-radius: calc($border-radius - 1px);
+        border-bottom-right-radius: calc($border-radius - 1px);
+    }
+    
+    // Card title
+    .card-title {
+        margin-bottom: $spacing-sm;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $text-color;
+    }
+    
+    // Card subtitle
+    .card-subtitle {
+        margin-top: -$spacing-sm;
+        margin-bottom: 0;
+        color: $text-muted;
+    }
+    
+    // Card text
+    .card-text {
+        margin-top: 0;
+        margin-bottom: $spacing;
+        
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+    
+    // Card image
+    .card-img-top {
+        width: 100%;
+        border-top-left-radius: calc($border-radius - 1px);
+        border-top-right-radius: calc($border-radius - 1px);
+    }
+    
+    .card-img-bottom {
+        width: 100%;
+        border-bottom-left-radius: calc($border-radius - 1px);
+        border-bottom-right-radius: calc($border-radius - 1px);
+    }
+    
+    .card-img-overlay {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: $spacing;
+        border-radius: calc($border-radius - 1px);
+    }
+    
+    // Card variants
+    &.primary {
+        border-color: $primary-color;
+        
+        .card-header {
+            background-color: $primary-color;
+            color: $text-light;
+            border-color: $primary-color;
+        }
+    }
+    
+    &.secondary {
+        border-color: $secondary-color;
+        
+        .card-header {
+            background-color: $secondary-color;
+            color: $text-light;
+            border-color: $secondary-color;
+        }
+    }
+    
+    &.success {
+        border-color: $success-color;
+        
+        .card-header {
+            background-color: $success-color;
+            color: $text-light;
+            border-color: $success-color;
+        }
+    }
+    
+    &.danger {
+        border-color: $danger-color;
+        
+        .card-header {
+            background-color: $danger-color;
+            color: $text-light;
+            border-color: $danger-color;
+        }
+    }
+    
+    &.warning {
+        border-color: $warning-color;
+        
+        .card-header {
+            background-color: $warning-color;
+            color: $text-color;
+            border-color: $warning-color;
+        }
+    }
+    
+    &.info {
+        border-color: $info-color;
+        
+        .card-header {
+            background-color: $info-color;
+            color: $text-light;
+            border-color: $info-color;
+        }
+    }
+    
+    &.light {
+        border-color: $light-color;
+        
+        .card-header {
+            background-color: $light-color;
+            color: $text-color;
+            border-color: $light-color;
+        }
+    }
+    
+    &.dark {
+        border-color: $dark-color;
+        
+        .card-header {
+            background-color: $dark-color;
+            color: $text-light;
+            border-color: $dark-color;
+        }
+    }
+    
+    // Card sizes
+    &.small {
+        .card-header,
+        .card-body,
+        .card-footer {
+            padding: $spacing-sm;
+        }
+        
+        .card-title {
+            font-size: $font-size-base;
+        }
+    }
+    
+    &.large {
+        .card-header,
+        .card-body,
+        .card-footer {
+            padding: $spacing-lg;
+        }
+        
+        .card-title {
+            font-size: $font-size-xl;
+        }
+    }
+    
+    // Card with image
+    &.card-img-top {
+        .card-header {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+    }
+    
+    &.card-img-bottom {
+        .card-footer {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+    
+    // Card groups
+    &.card-group {
+        display: flex;
+        flex-direction: column;
+        
+        .card {
+            margin-bottom: 0;
+            border-radius: 0;
+            
+            &:first-child {
+                border-top-left-radius: $border-radius;
+                border-top-right-radius: $border-radius;
+            }
+            
+            &:last-child {
+                border-bottom-left-radius: $border-radius;
+                border-bottom-right-radius: $border-radius;
+            }
+            
+            &:not(:last-child) {
+                border-bottom: 0;
+            }
+        }
+    }
+    
+    // Responsive behavior
+    @include respond-to(md) {
+        &.card-group {
+            flex-direction: row;
+            
+            .card {
+                border-radius: 0;
+                
+                &:first-child {
+                    border-top-left-radius: $border-radius;
+                    border-bottom-left-radius: $border-radius;
+                }
+                
+                &:last-child {
+                    border-top-right-radius: $border-radius;
+                    border-bottom-right-radius: $border-radius;
+                }
+                
+                &:not(:last-child) {
+                    border-right: 0;
+                    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+                }
+            }
+        }
+    }
+}

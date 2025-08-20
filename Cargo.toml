@@ -1,0 +1,46 @@
+[package]
+name = "bs-compiler"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "A fast Sass compiler with tree shaking capabilities"
+license = "MIT"
+repository = "https://github.com/yourusername/bs-compiler"
+
+[dependencies]
+# Core dependencies
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+clap = { version = "4.0", features = ["derive"] }
+anyhow = "1.0"
+thiserror = "1.0"
+walkdir = "2.3"
+regex = "1.0"
+colored = "2.0"
+
+# Sass parsing and compilation
+grass = "0.13"  # Pure Rust Sass compiler
+sass-rs = "0.2"  # Alternative Sass implementation
+
+# Tree shaking and dependency analysis
+petgraph = "0.6"  # Graph data structures for dependency tracking
+indexmap = "2.0"  # Indexed hash map for stable iteration
+
+# File I/O and utilities
+tokio = { version = "1.0", features = ["full"] }
+futures = "0.3"
+
+[dev-dependencies]
+criterion = "0.5"
+tempfile = "3.8"
+assert_fs = "1.1"
+
+# [[bench]]
+# name = "compilation_benchmarks"
+# harness = false
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
