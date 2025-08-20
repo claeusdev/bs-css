@@ -1,4 +1,4 @@
-# BS Compiler - Fast Sass Compiler with Tree Shaking
+# BS Compiler - Fast Sass Compiler with Tree Shaking (WIP)
 
 A high-performance Sass compiler written in Rust that compiles Sass files to CSS with advanced tree shaking capabilities to eliminate unused styles.
 
